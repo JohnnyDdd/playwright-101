@@ -10,7 +10,7 @@ permissions:
 jobs:
   test:
     name: Playwright ${{ matrix.suite }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       max-parallel: 2
@@ -39,9 +39,9 @@ jobs:
       - name: Run ${{ matrix.suite }} tests
         run: npm run test:${{ matrix.suite }}
         env:
-          CI: 'true'
-          PLAYWRIGHT_HTML_OPEN: 'never'
-          PLAYWRIGHT_SCREENSHOT: 'on'
+          CI: "true"
+          PLAYWRIGHT_HTML_OPEN: "never"
+          PLAYWRIGHT_SCREENSHOT: "on"
       - name: Summarize ${{ matrix.suite }} test results
         if: always()
         run: node scripts/summarize-results.mjs
