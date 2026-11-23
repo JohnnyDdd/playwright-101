@@ -36,6 +36,27 @@ test.describe('Ontario.ca Search', () => {
     await expect(page.locator('h3 a').first()).toBeVisible();
   });
 
+  test('filtering by topic decreases the search result count', async ({ page }) => {
+    await page.goto('/search/search-results/?query=driver+licence');
+    const resultCount = page.locator('h2').filter({ hasText: /\d[\d,]*\s+results?/i });
+    await expect(resultCount).toBeVisible();
+
+    const readResultCount = async () => {
+      const text = await resultCount.innerText();
+      const match = text.match(/([\d,]+)\s+results?/i);
+      if (!match) {
+        throw new Error(`Expected a numeric result count in: ${text}`);
+      }
+      return Number(match[1].replace(/,/g, ''));
+    };
+    const initialCount = await readResultCount();
+
+    await page.locator('label').filter({ hasText: /driving/i }).first().click();
+    await page.locator('[aria-label="Apply"]').click();
+
+    await expect.poll(readResultCount).toBeLessThan(initialCount);
+  });
+
   
   test('sort results by updated date', async ({ page }) => {
     // Scenario 4: Sort Results — radio button, dynamic content
@@ -106,4 +127,15 @@ test.describe('Ontario.ca Search', () => {
       'Intentional demo error: the search value changed to health card, but the test expects the old query'
     ).toHaveValue('driver licence');
   });
+});
+
+// Test that clicking a search result navigates to the correct page
+test('clicking a search result navigates to the correct page', async ({ page }) => {
+  await page.goto('/search/search-results/?query=driver+licence');
+  await page.waitForSelector('h3 a');
+  const firstResult = page.locator('h3 a').first();
+  const resultText = await firstResult.textContent();
+  await firstResult.click();
+  await expect(page).not.toHaveURL(/\/search/);
+  await expect(page.locator('h1')).toContainText(resultText || '');
 });
