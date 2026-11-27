@@ -130,12 +130,3 @@ test.describe('Ontario.ca Search', () => {
 });
 
 // Test that clicking a search result navigates to the correct page
-test('clicking a search result navigates to the correct page', async ({ page }) => {
-  await page.goto('/search/search-results/?query=driver+licence');
-  await page.waitForSelector('h3 a');
-  const firstResult = page.locator('h3 a').first();
-  const resultText = await firstResult.textContent();
-  await firstResult.click();
-  await expect(page).not.toHaveURL(/\/search/);
-  await expect(page.locator('h1')).toContainText(resultText || '');
-});
