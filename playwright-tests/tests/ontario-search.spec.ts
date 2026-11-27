@@ -14,7 +14,7 @@ test.describe('Ontario.ca Search', () => {
 
   test('navigate to Ontario.ca search page', async ({ page }) => {
     // Scenario 1: Basic Navigation — page.goto(), toHaveTitle()
-    console.log('CI pipeline verification')
+    console.log('CI pipeline verification test: navigate to Ontario.ca search page');
     await page.goto('/search/search-results/?query=driver+licence');
     await expect(page).toHaveTitle(/ontario/i);
   });
