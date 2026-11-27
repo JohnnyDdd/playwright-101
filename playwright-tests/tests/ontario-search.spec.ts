@@ -14,7 +14,7 @@ test.describe('Ontario.ca Search', () => {
 
   test('navigate to Ontario.ca search page', async ({ page }) => {
     // Scenario 1: Basic Navigation — page.goto(), toHaveTitle()
-    console.log('CI pipeline verification test');
+    console.log('CI pipeline verification test: navigate to Ontario.ca search page');
     await page.goto('/search/search-results/?query=driver+licence');
     await expect(page).toHaveTitle(/ontario/i);
   });
@@ -105,7 +105,7 @@ test.describe('Ontario.ca Search', () => {
     await expect(page.locator('h3 a').first()).toBeVisible();
   });
 
-
+/*
   test('intentional failure: expects the wrong government page title @failure-demo', async ({ page }) => {
     await page.goto('/search/search-results/?query=driver+licence');
     await expect(page).toHaveTitle(/ontario/i);
@@ -127,6 +127,7 @@ test.describe('Ontario.ca Search', () => {
       'Intentional demo error: the search value changed to health card, but the test expects the old query'
     ).toHaveValue('driver licence');
   });
+*/
 });
 
 // Test that clicking a search result navigates to the correct page
